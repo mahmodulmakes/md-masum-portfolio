@@ -157,7 +157,7 @@
   }
 
   // Cal.com booking calendar (official inline embed, transparent background)
-  const CAL_LINK = 'md-masum22';
+  const CAL_LINK = 'md-masum22/30min';
   const calBox = $('#cal');
   if (calBox && CAL_LINK) {
     calBox.innerHTML = '';
