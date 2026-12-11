@@ -141,22 +141,6 @@
     io.observe(el);
   });
 
-  // About: word-by-word color reveal tied to scroll
-  const about = $('[data-words]');
-  if (about) {
-    about.innerHTML = about.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-    const words = $$('.w', about);
-    const onScroll = () => {
-      const r = about.getBoundingClientRect();
-      const vh = innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < n));
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   // Sticky stack: switch visual card per text block
   const items = $$('.stack-item');
   const cards = $$('.sv-card');
@@ -172,36 +156,12 @@
     items.forEach(i => sio.observe(i));
   }
 
-  // Testimonials: bubbles switch the featured quote
-  // NOTE: sample quotes for the demo. Replace with real testimonials.
-  const T = [
-    { q: '“Masum turned our scattered sales sheets into one Power BI dashboard. For the first time, every manager sees the same numbers.”', n: 'Rafiq Ahmed', r: 'Operations Lead, Retail Client' },
-    { q: '“He wrote the clearest BRD we have had. Our ERP rollout finally matched how the warehouse really works.”', n: 'Sajid Hasan', r: 'Project Manager, ERP Rollout' },
-    { q: '“The churn model he built showed us which customers to call first. Simple to use, and it worked.”', n: 'Tanvir Karim', r: 'Growth Lead, E-commerce' },
-    { q: '“In six months I went from Excel basics to building my own SQL reports. Best instructor I have had.”', n: 'Nafis Islam', r: 'Student, NIYD Data Analytics' },
-    { q: '“Patient, practical and very sharp with data. He explains the why, not just the how.”', n: 'Farhan Rahman', r: 'Data Analyst, Former Colleague' },
-    { q: '“Masum took our model from a notebook to a FastAPI service in Docker. Clean, documented, easy to hand over.”', n: 'Mehedi Zaman', r: 'Engineering Lead, Startup' },
-    { q: '“Great at turning a vague business question into a clear analysis. Always on time.”', n: 'Arif Hossain', r: 'Business Owner, Dhaka' },
-  ];
-  const tq = $('#tQuote'), tn = $('#tName'), tr = $('#tRole'), tp = $('#tPhoto');
-  const bubs = $$('.bub');
-  let cur = 0, timer;
-  const show = i => {
-    cur = i;
-    bubs.forEach((b, k) => b.classList.toggle('active', k === i));
-    [tq, tn.parentElement, tp].forEach(el => el.classList.add('fade'));
-    setTimeout(() => {
-      tq.textContent = T[i].q; tn.textContent = T[i].n; tr.textContent = T[i].r;
-      const im = bubs[i].querySelector('img'); if (im) tp.src = im.src;
-      [tq, tn.parentElement, tp].forEach(el => el.classList.remove('fade'));
-    }, 300);
-  };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => show((cur + 1) % T.length), 5000); };
-  bubs.forEach((b, i) => {
-    b.addEventListener('click', () => { show(i); auto(); });
-    b.addEventListener('mouseenter', () => { show(i); auto(); });
-  });
-  if (bubs.length) { bubs[0].classList.add('active'); auto(); }
+  // Cal.com booking calendar: set your link, e.g. "your-username/30min"
+  const CAL_LINK = 'mahmodulmakes';
+  const calBox = $('#cal');
+  if (calBox && CAL_LINK) {
+    calBox.innerHTML = `<iframe src="https://cal.com/${CAL_LINK}?embed=true&theme=dark&layout=month_view" title="Book a call" loading="lazy"></iframe>`;
+  }
 
   // FAQ accordion
   $$('.acc-item').forEach(item => {
