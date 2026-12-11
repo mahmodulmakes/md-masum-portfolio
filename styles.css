@@ -55,7 +55,14 @@ a:hover .roll>span,.btn:hover .roll>span,.roll:hover>span{transform:translateY(-
 .btn-dark-pill:hover{background:var(--dark-3)}
 
 /* ===== Topbar ===== */
-.topbar{display:block;text-align:center;background:var(--lav);color:var(--ink);font-size:14px;font-weight:500;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.topbar{background:var(--lav);color:var(--ink);font-size:14px;font-weight:500;padding:6px 0}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar-time{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.topbar-time small{opacity:.6;font-size:12px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 rgba(31,157,85,.5);animation:livepulse 2s infinite}
+@keyframes livepulse{70%{box-shadow:0 0 0 7px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+.topbar-cta{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.topbar-time small{display:none}.topbar{font-size:13px}}
 
 /* ===== HERO ===== */
 .hero{position:relative;background:var(--bg-dark);color:#fff;overflow:hidden;padding-bottom:64px}

@@ -10,6 +10,14 @@
   scrollTo(0, 0);
   addEventListener('load', () => { scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; });
 
+  // Live Dhaka time in the announcement bar
+  const dt = document.getElementById('dhaka-time');
+  if (dt) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true });
+    const tick = () => { dt.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000 * 15);
+  }
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Mobile menu
