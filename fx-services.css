@@ -1,0 +1,14 @@
+/* fx-services: active only when fx-services.js adds .sfx-services to <html> */
+.sfx-services #services .sv-card,
+.sfx-services #services .sv-card.on,
+.sfx-services #services .sv-card.past{transition:none;transform-origin:50% 60%}
+.sfx-services #services .stack-item{transition:none}
+
+/* Progress: 3 segments + counter, sits just below the sticky card */
+.sfx-services .sv-progress{position:absolute;left:0;top:calc(100% + 16px);display:inline-flex;align-items:center;gap:14px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--ink,#0b0f0e);color:#fff;font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.02em;pointer-events:none;z-index:2}
+.sfx-services .sv-prog-count{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.sfx-services .sv-prog-count b{font-weight:500;color:var(--green,#8df59b)}
+.sfx-services .sv-prog-count i{font-style:normal;color:#7d8c89}
+.sfx-services .sv-prog-segs{display:inline-flex;gap:5px}
+.sfx-services .sv-prog-segs>span{position:relative;width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.sfx-services .sv-prog-segs i{position:absolute;inset:0;background:var(--green,#8df59b);transform:scaleX(0);transform-origin:0 50%;border-radius:inherit}

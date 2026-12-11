@@ -1,0 +1,6 @@
+/* About: scroll-driven word lighting. Pinned layout only when <html> has .sfx-about (set by fx-about.js) */
+.about-text .aw{display:inline}
+
+.sfx-about #about{height:240vh;height:240svh;min-height:0;padding:0;display:block;align-items:initial}
+.sfx-about #about>.container{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.sfx-about #about .tag{align-self:flex-start}

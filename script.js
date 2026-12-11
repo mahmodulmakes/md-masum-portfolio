@@ -125,7 +125,10 @@
     c.style.transform = `translateY(-${c.dataset.steps}em)`;
   });
 
-  // Reveal on scroll
+  window.__runOdo = runOdo;
+  const motionOn = !!window.Motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll (fallback when Motion is unavailable)
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -134,7 +137,7 @@
       io.unobserve(e.target);
     });
   }, { threshold: 0.15 });
-  $$('.reveal').forEach((el, i) => {
+  if (!motionOn) $$('.reveal').forEach((el, i) => {
     // small stagger for siblings
     const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
     el.style.transitionDelay = `${Math.min(sib.indexOf(el), 5) * 0.08}s`;
