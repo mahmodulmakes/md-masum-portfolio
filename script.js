@@ -3,6 +3,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // On reload, always start at the top (header) instead of restoring the old scroll position
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  document.documentElement.style.scrollBehavior = 'auto';
+  scrollTo(0, 0);
+  addEventListener('load', () => { scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; });
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Mobile menu
