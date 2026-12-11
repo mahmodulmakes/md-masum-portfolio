@@ -156,6 +156,22 @@
     items.forEach(i => sio.observe(i));
   }
 
+  // Cal.com booking calendar: set your link, e.g. "your-username/30min"
+  const CAL_LINK = '';
+  const calBox = $('#cal');
+  if (calBox && CAL_LINK) {
+    calBox.innerHTML = `<iframe src="https://cal.com/${CAL_LINK}?embed=true&layout=month_view" title="Book a call" loading="lazy"></iframe>`;
+  }
+
+  // FAQ accordion
+  $$('.acc-item').forEach(item => {
+    $('.acc-q', item).addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      $$('.acc-item').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    });
+  });
+
   // Home / logo / "Back to top" links: scroll to the very top (above the announcement bar)
   $$('a[href="#home"]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();

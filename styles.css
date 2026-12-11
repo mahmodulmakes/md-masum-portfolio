@@ -357,6 +357,26 @@ a:hover .roll>span,.btn:hover .roll>span,.roll:hover>span{transform:translateY(-
 .pipe-runs b{background:var(--green);border-radius:99px;padding:2px 8px;font-weight:500;text-align:center}
 
 
+/* Book a call + FAQ */
+#faq{padding-top:24px}
+.sub{color:var(--muted);font-size:18px;margin-top:18px;max-width:520px;margin-inline:auto}
+.cal{min-height:560px;overflow:hidden;display:grid;place-items:center;background:#fff}
+.cal iframe{width:100%;height:700px;border:0;display:block}
+.cal-fallback{text-align:center;padding:48px 24px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cal-fallback h3{font-size:28px;font-weight:500;letter-spacing:-.02em;margin-top:18px}
+.cal-fallback p{color:var(--muted);max-width:380px;margin-bottom:22px}
+.acc{display:flex;flex-direction:column;gap:12px}
+.acc-item{background:#fff;border:1px solid #e6e8e7;border-radius:16px;overflow:hidden}
+.acc-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 26px;font-size:17px;font-weight:500}
+.pm{position:relative;width:26px;height:26px;border-radius:50%;background:var(--ink);flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:2px;background:#fff;transition:transform .4s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+.acc-item.open .pm::after{transform:rotate(0)}
+.acc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.acc-a>p{overflow:hidden;padding:0 26px;font-size:16px;color:var(--muted)}
+.acc-item.open .acc-a{grid-template-rows:1fr}
+.acc-item.open .acc-a>p{padding-bottom:26px}
+
 /* ===== Footer (dark, shares the hero background) ===== */
 .footer{position:relative;overflow:hidden;background:var(--bg-dark);color:#fff;padding:96px 0 34px}
 .footer .f-wrap{position:relative;z-index:1}
