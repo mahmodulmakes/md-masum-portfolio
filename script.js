@@ -157,10 +157,10 @@
   }
 
   // Cal.com booking calendar: set your link, e.g. "your-username/30min"
-  const CAL_LINK = '';
+  const CAL_LINK = 'mahmodulmakes';
   const calBox = $('#cal');
   if (calBox && CAL_LINK) {
-    calBox.innerHTML = `<iframe src="https://cal.com/${CAL_LINK}?embed=true&layout=month_view" title="Book a call" loading="lazy"></iframe>`;
+    calBox.innerHTML = `<iframe src="https://cal.com/${CAL_LINK}?embed=true&theme=dark&layout=month_view" title="Book a call" loading="lazy"></iframe>`;
   }
 
   // FAQ accordion
