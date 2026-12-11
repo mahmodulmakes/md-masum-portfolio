@@ -141,6 +141,21 @@
     io.observe(el);
   });
 
+  // Sticky stack: switch visual card per text block
+  const items = $$('.stack-item');
+  const cards = $$('.sv-card');
+  if (items.length && cards.length) {
+    const setActive = idx => cards.forEach((c, i) => {
+      c.classList.toggle('on', i === idx);
+      c.classList.toggle('past', i < idx);
+    });
+    setActive(0);
+    const sio = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) setActive(items.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(i => sio.observe(i));
+  }
+
   // Home / logo / "Back to top" links: scroll to the very top (above the announcement bar)
   $$('a[href="#home"]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
