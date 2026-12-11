@@ -157,7 +157,7 @@
   }
 
   // Cal.com booking calendar: set your link, e.g. "your-username/30min"
-  const CAL_LINK = 'mahmodulmakes';
+  const CAL_LINK = 'md-masum22';
   const calBox = $('#cal');
   if (calBox && CAL_LINK) {
     calBox.innerHTML = `<iframe src="https://cal.com/${CAL_LINK}?embed=true&theme=light&layout=month_view" title="Book a call" loading="lazy"></iframe>`;
