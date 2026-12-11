@@ -141,36 +141,6 @@
     io.observe(el);
   });
 
-  // Testimonials: bubbles switch the featured quote
-  // NOTE: sample quotes for the demo. Replace with real testimonials.
-  const T = [
-    { q: '“Masum turned our scattered sales sheets into one Power BI dashboard. For the first time, every manager sees the same numbers.”', n: 'Rafiq Ahmed', r: 'Operations Lead, Retail Client' },
-    { q: '“He wrote the clearest BRD we have had. Our ERP rollout finally matched how the warehouse really works.”', n: 'Sajid Hasan', r: 'Project Manager, ERP Rollout' },
-    { q: '“The churn model he built showed us which customers to call first. Simple to use, and it worked.”', n: 'Tanvir Karim', r: 'Growth Lead, E-commerce' },
-    { q: '“In six months I went from Excel basics to building my own SQL reports. Best instructor I have had.”', n: 'Nafis Islam', r: 'Student, NIYD Data Analytics' },
-    { q: '“Patient, practical and very sharp with data. He explains the why, not just the how.”', n: 'Farhan Rahman', r: 'Data Analyst, Former Colleague' },
-    { q: '“Masum took our model from a notebook to a FastAPI service in Docker. Clean, documented, easy to hand over.”', n: 'Mehedi Zaman', r: 'Engineering Lead, Startup' },
-    { q: '“Great at turning a vague business question into a clear analysis. Always on time.”', n: 'Arif Hossain', r: 'Business Owner, Dhaka' },
-  ];
-  const tq = $('#tQuote'), tn = $('#tName'), tr = $('#tRole'), tp = $('#tPhoto');
-  const bubs = $$('.bub');
-  let cur = 0, timer;
-  const show = i => {
-    cur = i;
-    bubs.forEach((b, k) => b.classList.toggle('active', k === i));
-    [tq, tn.parentElement, tp].forEach(el => el.classList.add('fade'));
-    setTimeout(() => {
-      tq.textContent = T[i].q; tn.textContent = T[i].n; tr.textContent = T[i].r;
-      const im = bubs[i].querySelector('img'); if (im) tp.src = im.src;
-      [tq, tn.parentElement, tp].forEach(el => el.classList.remove('fade'));
-    }, 300);
-  };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => show((cur + 1) % T.length), 5000); };
-  bubs.forEach((b, i) => {
-    b.addEventListener('click', () => { show(i); auto(); });
-  });
-  if (bubs.length) { bubs[0].classList.add('active'); auto(); }
-
   // Home / logo / "Back to top" links: scroll to the very top (above the announcement bar)
   $$('a[href="#home"]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
