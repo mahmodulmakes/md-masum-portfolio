@@ -3,6 +3,21 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // On reload, always start at the top (header) instead of restoring the old scroll position
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  document.documentElement.style.scrollBehavior = 'auto';
+  scrollTo(0, 0);
+  addEventListener('load', () => { scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; });
+
+  // Live Dhaka time in the announcement bar
+  const dt = document.getElementById('dhaka-time');
+  if (dt) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true });
+    const tick = () => { dt.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000 * 15);
+  }
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Mobile menu
@@ -10,6 +25,84 @@
   const links = $('.nav-links');
   burger?.addEventListener('click', () => links.classList.toggle('open'));
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Hero photo badge: the text changes every 5 seconds with a slide animation
+  const chipText = $('.hv-chip-text');
+  if (chipText) {
+    const msgs = [
+      '2026 Pipeline Shipped',
+      'Model Deployed',
+      'Dashboard Live in Power BI',
+      'SQL ETL, 99% Integrity',
+      'Decisions Made Faster'
+    ];
+    const chipChk = $('.hv-chip .chk');
+    let mi = 0;
+    setInterval(() => {
+      mi = (mi + 1) % msgs.length;
+      chipText.classList.remove('in');
+      chipText.classList.add('out');
+      setTimeout(() => {
+        chipText.textContent = msgs[mi];
+        chipText.classList.remove('out');
+        void chipText.offsetWidth;
+        chipText.classList.add('in');
+        chipChk.classList.remove('pop');
+        void chipChk.offsetWidth;
+        chipChk.classList.add('pop');
+      }, 350);
+    }, 5000);
+  }
+
+  // Hero photo heart: always fills on click; small hearts drop down, then vanish in a puff of dust
+  const heart = $('.hv-heart');
+  if (heart) {
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const puff = (dx, dy) => {
+      for (let k = 0; k < 7; k++) {
+        const d = document.createElement('i');
+        d.className = 'dust';
+        d.style.setProperty('--px', dx + 'px');
+        d.style.setProperty('--py', dy + 'px');
+        d.style.setProperty('--sx', rnd(-16, 16) + 'px');
+        d.style.setProperty('--sy', rnd(-12, 10) + 'px');
+        d.style.setProperty('--s', rnd(2.5, 5) + 'px');
+        heart.appendChild(d);
+        setTimeout(() => d.remove(), 800);
+      }
+    };
+    heart.addEventListener('click', () => {
+      heart.classList.add('is-liked');
+      heart.setAttribute('aria-pressed', 'true');
+      heart.classList.remove('pop');
+      void heart.offsetWidth;
+      heart.classList.add('pop');
+      for (let i = 0; i < 5; i++) {
+        const p = document.createElement('i');
+        p.className = 'drop';
+        p.textContent = '♥';
+        const dx = rnd(-26, 26), dy = rnd(72, 118);
+        p.style.fontSize = rnd(11, 17) + 'px';
+        p.style.setProperty('--dx', dx + 'px');
+        p.style.setProperty('--dy', dy + 'px');
+        p.style.setProperty('--rot', rnd(-35, 35) + 'deg');
+        p.style.setProperty('--delay', i * 0.09 + 's');
+        if (i % 2) p.style.color = '#fff';
+        p.addEventListener('animationend', () => { puff(dx, dy); p.remove(); });
+        heart.appendChild(p);
+      }
+    });
+  }
+
+  // Hero stat graph: replay the draw animation every 10 seconds
+  const sparkEls = $$('.spark-line, .spark-area, .spark-dot');
+  if (sparkEls.length) {
+    setInterval(() => {
+      sparkEls.forEach(el => { el.style.animation = 'none'; });
+      void document.body.offsetWidth;
+      sparkEls.forEach(el => { el.style.animation = ''; });
+    }, 10000);
+  }
 
   // Odometer setup: build digit columns
   $$('.odo').forEach(el => {
@@ -119,14 +212,41 @@
     });
   });
 
-  // Active nav link while scrolling
-  const navA = $$('.nav-links a');
-  const secs = navA.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const nio = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      navA.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+  // Home / logo / "Back to top" links: scroll to the very top (above the announcement bar)
+  $$('a[href="#home"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', '#home');
+  }));
+
+  // Nav: nothing selected by default. A pill appears on hover and slides smoothly between links.
+  const navUl = $('.nav-links'), navPill = $('.nav-pill');
+  if (navUl && navPill) {
+    const items = $$('li:not(.nav-pill)', navUl);
+    let shown = false;
+    const place = li => {
+      navPill.style.width = li.offsetWidth + 'px';
+      navPill.style.height = li.offsetHeight + 'px';
+      navPill.style.transform = `translate(${li.offsetLeft}px, ${li.offsetTop}px)`;
+    };
+    const show = li => {
+      if (!shown) {
+        // first time: jump into place without sliding in from the corner
+        navPill.style.transition = 'opacity .3s';
+        place(li);
+        void navPill.offsetWidth;
+        navPill.style.transition = '';
+      }
+      place(li);
+      navPill.style.opacity = 1;
+      shown = true;
+    };
+    const hide = () => { navPill.style.opacity = 0; shown = false; };
+    items.forEach(li => {
+      li.addEventListener('mouseenter', () => show(li));
+      li.addEventListener('focusin', () => show(li));
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  secs.forEach(s => nio.observe(s));
+    navUl.addEventListener('mouseleave', hide);
+    navUl.addEventListener('focusout', e => { if (!navUl.contains(e.relatedTarget)) hide(); });
+  }
 })();

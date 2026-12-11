@@ -15,7 +15,12 @@
 <body>
 
 <!-- Announcement bar -->
-<a class="topbar" href="mailto:masum.cse2022@gmail.com?subject=Let's%20talk">Book a call with Masum</a>
+<div class="topbar">
+  <div class="container topbar-in">
+    <span class="topbar-time" title="Local time in Dhaka, Bangladesh"><i class="live-dot" aria-hidden="true"></i><span>Dhaka, Bangladesh</span><i class="sep" aria-hidden="true"></i><time id="dhaka-time">--:--</time><small class="tz">GMT+6</small></span>
+    <a class="topbar-cta" href="assets/masum-cv.pdf" download="Masum-CV.pdf">Download CV</a>
+  </div>
+</div>
 
 <!-- ============ HERO (dark) ============ -->
 <header class="hero" id="home">
@@ -26,42 +31,36 @@
       <span class="logo-mark">M</span><span>Md Masum</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#home" class="roll is-active"><span data-t="Home">Home</span></a></li>
-      <li><a href="#about" class="roll"><span data-t="About">About</span></a></li>
-      <li><a href="#work" class="roll"><span data-t="Work">Work</span></a></li>
+      <li class="nav-pill" aria-hidden="true"></li>
+      <li><a href="#services" class="roll"><span data-t="Services">Services</span></a></li>
+      <li><a href="#work" class="roll"><span data-t="Projects">Projects</span></a></li>
+      <li><a href="#process" class="roll"><span data-t="How I Work">How I Work</span></a></li>
+      <li><a href="#skills" class="roll"><span data-t="Skills">Skills</span></a></li>
       <li><a href="#experience" class="roll"><span data-t="Experience">Experience</span></a></li>
       <li><a href="#testimonials" class="roll"><span data-t="Testimonials">Testimonials</span></a></li>
-      <li><a href="#faq" class="roll"><span data-t="FAQ">FAQ</span></a></li>
     </ul>
-    <a href="#contact" class="btn btn-dark-pill nav-cta">
-      <span class="roll"><span data-t="Hire Me">Hire Me</span></span>
-      <span class="btn-ico"><i class="arr"></i><i class="arr"></i></span>
-    </a>
     <button class="burger" aria-label="Open menu"><span></span><span></span></button>
   </nav>
 
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="badge-star reveal"><span class="star">★</span> Open to AI &amp; data projects</div>
-      <h1 class="hero-title reveal">Turning raw data into smart AI decisions</h1>
-      <p class="hero-sub reveal">I'm Md Masum, an AI/ML engineer and senior data &amp; business analyst in Dhaka. I build machine learning models, data pipelines and Power BI dashboards that help teams make faster, clearer decisions.</p>
+      <h1 class="hero-title reveal">Turning raw data into decisions</h1>
+      <p class="hero-sub reveal">I'm Masum, Senior data &amp; business analyst with a CSE background in machine learning, turning ERP, POS and e-com data into decisions.</p>
       <div class="hero-btns reveal">
-        <a href="#contact" class="btn btn-green">
-          <span class="roll"><span data-t="Hire Me">Hire Me</span></span>
+        <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-green">
+          <span class="roll"><span data-t="Book a free Call">Book a free Call</span></span>
           <span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span>
         </a>
-        <a href="#work" class="btn btn-ghost"><span class="roll"><span data-t="View Projects">View Projects</span></span></a>
+        <a href="https://www.linkedin.com/in/mdm22/" target="_blank" rel="noopener" class="btn btn-ghost"><span class="roll"><span data-t="View LinkedIn">View LinkedIn</span></span></a>
       </div>
     </div>
 
     <div class="hero-visual">
       <div class="hv-photo reveal">
         <img src="assets/masum.jpg" alt="Md Masum" />
-        <span class="hv-heart">♥</span>
-        <div class="hv-pill">
-          <span class="chk"></span> Model Deployed
-        </div>
-        <div class="hv-chip"><span class="chk sm green"></span> 2026 Pipeline Shipped</div>
+        <button class="hv-heart" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+        <div class="hv-chip" aria-live="polite"><span class="chk green"></span><span class="hv-chip-text">2026 Pipeline Shipped</span></div>
       </div>
       <div class="hv-side">
         <div class="hv-card-white reveal">
@@ -73,11 +72,16 @@
           </ul>
         </div>
         <div class="hv-card-dark reveal">
-          <div>
-            <strong>540+</strong>
+          <div class="hd-text">
+            <strong><span class="odo" data-to="540"></span>+</strong>
             <span>Students Mentored</span>
           </div>
-          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="spark" viewBox="0 0 186 44" aria-hidden="true">
+            <defs><linearGradient id="sparkfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8df59b" stop-opacity=".28"/><stop offset="1" stop-color="#8df59b" stop-opacity="0"/></linearGradient></defs>
+            <path class="spark-area" d="M2 38 L32 32 L62 35 L92 24 L122 21 L152 11 L180 4 L180 44 L2 44 Z" fill="url(#sparkfill)"/>
+            <path class="spark-line" pathLength="1" d="M2 38 L32 32 L62 35 L92 24 L122 21 L152 11 L180 4"/>
+            <circle class="spark-dot" cx="180" cy="4" r="4"/>
+          </svg>
         </div>
       </div>
     </div>
@@ -114,8 +118,8 @@
       <div class="stat c-lav tall reveal">
         <div class="num"><span class="odo" data-to="9"></span></div>
         <p>Certifications</p>
-        <a href="#contact" class="btn btn-black">
-          <span class="roll"><span data-t="Work With Me">Work With Me</span></span>
+        <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-black">
+          <span class="roll"><span data-t="Book a free Call">Book a free Call</span></span>
           <span class="btn-ico green"><i class="arr"></i><i class="arr"></i></span>
         </a>
       </div>
@@ -140,7 +144,7 @@
           <li>Experiment tracking and pipelines with MLflow and DVC.</li>
           <li>Served with FastAPI and Docker, ready to deploy.</li>
         </ul>
-        <a href="#work" class="btn btn-green"><span class="roll"><span data-t="See My Work">See My Work</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
+        <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-green"><span class="roll"><span data-t="Book a free Call">Book a free Call</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
       </div>
       <div class="stack-item">
         <span class="tag">Data Analytics &amp; BI</span>
@@ -151,7 +155,7 @@
           <li>SQL ETL with 99% data integrity, plus A/B testing.</li>
           <li>Segmentation, churn and forecasting with Python.</li>
         </ul>
-        <a href="#work" class="btn btn-green"><span class="roll"><span data-t="See My Work">See My Work</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
+        <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-green"><span class="roll"><span data-t="Book a free Call">Book a free Call</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
       </div>
       <div class="stack-item">
         <span class="tag">Business Analysis &amp; ERP</span>
@@ -162,7 +166,7 @@
           <li>ERP and POS implementation, pre-sales and UAT.</li>
           <li>Stakeholder workshops that end with clear decisions.</li>
         </ul>
-        <a href="#contact" class="btn btn-green"><span class="roll"><span data-t="Let's Talk">Let's Talk</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
+        <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-green"><span class="roll"><span data-t="Book a free Call">Book a free Call</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
       </div>
     </div>
 
@@ -216,8 +220,8 @@
         <span class="tag">Selected Work</span>
         <h2 class="h2">Projects that ship<br/>real results</h2>
       </div>
-      <a href="https://github.com/masumcse22" target="_blank" rel="noopener" class="btn btn-green">
-        <span class="roll"><span data-t="All on GitHub">All on GitHub</span></span>
+      <a href="https://www.linkedin.com/in/mdm22/" target="_blank" rel="noopener" class="btn btn-green">
+        <span class="roll"><span data-t="View LinkedIn">View LinkedIn</span></span>
         <span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span>
       </a>
     </div>
@@ -339,6 +343,23 @@
   </div>
 </section>
 
+<!-- ============ HOW I WORK ============ -->
+<section class="section process" id="process">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="tag">How I Work</span>
+      <h2 class="h2">From messy data<br/>to clear decisions</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-n">01</span><h3>Understand</h3><p>I start with the business question, the stakeholders and what a good answer looks like.</p></li>
+      <li class="step reveal"><span class="step-n">02</span><h3>Prepare</h3><p>I collect, clean and join the data from ERP, POS and other sources until it can be trusted.</p></li>
+      <li class="step reveal"><span class="step-n">03</span><h3>Analyze &amp; Model</h3><p>I explore the data, test ideas and build ML models only where they add value.</p></li>
+      <li class="step reveal"><span class="step-n">04</span><h3>Deliver</h3><p>I hand over dashboards, reports or a working model, with clear documentation.</p></li>
+      <li class="step reveal"><span class="step-n">05</span><h3>Improve</h3><p>I track results with your team and refine the work as the business changes.</p></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ SKILLS / SERVICES GRID ============ -->
 <section class="section services" id="skills">
   <div class="container">
@@ -355,7 +376,7 @@
       <div class="svc reveal"><div class="svc-ico">✦</div><h3>Teaching &amp; Mentoring</h3><p>Python, ML and analytics courses for 540+ students across government programs.</p></div>
     </div>
     <div class="center mt">
-      <a href="#contact" class="btn btn-black"><span class="roll"><span data-t="Hire Me">Hire Me</span></span><span class="btn-ico green"><i class="arr"></i><i class="arr"></i></span></a>
+      <a href="mailto:masum.cse2022@gmail.com?subject=Free%20call" class="btn btn-black"><span class="roll"><span data-t="Book a free Call">Book a free Call</span></span><span class="btn-ico green"><i class="arr"></i><i class="arr"></i></span></a>
     </div>
   </div>
 </section>
@@ -371,7 +392,7 @@
         <li>BSc in Computer Science &amp; Engineering, City University, specialised in ML.</li>
         <li>HackerRank certified in SQL (Advanced) and Python.</li>
       </ul>
-      <a href="https://www.linkedin.com/in/mdm22/" target="_blank" rel="noopener" class="btn btn-green"><span class="roll"><span data-t="Full Profile">Full Profile</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
+      <a href="https://www.linkedin.com/in/mdm22/" target="_blank" rel="noopener" class="btn btn-green"><span class="roll"><span data-t="View LinkedIn">View LinkedIn</span></span><span class="btn-ico dark"><i class="arr"></i><i class="arr"></i></span></a>
     </div>
     <div class="exp-list">
       <div class="exp-item reveal"><span class="when">Sep 2026 – Now</span><div><h4>Senior Data &amp; Business Analyst</h4><p>Trivanta Digital Solutions · Dhaka</p></div></div>
@@ -458,35 +479,6 @@
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section faq" id="faq">
-  <div class="container narrow">
-    <h2 class="h2 center">Frequently asked<br/>questions</h2>
-    <div class="acc">
-      <div class="acc-item open">
-        <button class="acc-q">What kind of projects do you take on?<span class="pm"></span></button>
-        <div class="acc-a"><p>ML models (prediction, classification, recommendation, NLP and vision), data pipelines, Power BI dashboards, and business analysis for ERP or POS systems.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Can you take a model all the way to production?<span class="pm"></span></button>
-        <div class="acc-a"><p>Yes. I track experiments with MLflow and DVC and serve models with FastAPI and Docker, so they can run inside your product.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Do you work with teams outside Bangladesh?<span class="pm"></span></button>
-        <div class="acc-a"><p>Yes. I've worked remotely with international teams and I'm comfortable with async work across time zones.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Do you offer training or mentoring?<span class="pm"></span></button>
-        <div class="acc-a"><p>Yes. I teach Python, SQL, Power BI and machine learning, for individuals, companies and institutes.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">How do we get started?<span class="pm"></span></button>
-        <div class="acc-a"><p>Send me an email with a short note about your data and your goal. I'll reply with questions and a simple plan.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -504,7 +496,7 @@
       <div class="f-right">
         <div class="f-cols">
           <div><div class="mono-label green">PAGE</div><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a></div>
-          <div><div class="mono-label green">MORE</div><a href="#skills">Skills</a><a href="#testimonials">Testimonials</a><a href="#learning">Learning</a><a href="#faq">FAQ</a></div>
+          <div><div class="mono-label green">MORE</div><a href="#skills">Skills</a><a href="#testimonials">Testimonials</a><a href="#learning">Learning</a></div>
           <div><div class="mono-label green">ELSEWHERE</div><a href="https://www.linkedin.com/in/mdm22/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/masumcse22" target="_blank" rel="noopener">GitHub</a><a href="https://masum22.vercel.app" target="_blank" rel="noopener">Old Portfolio</a></div>
         </div>
         <div class="socials">
