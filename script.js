@@ -119,6 +119,13 @@
     });
   });
 
+  // Home / logo / "Back to top" links: scroll to the very top (above the announcement bar)
+  $$('a[href="#home"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', '#home');
+  }));
+
   // Active nav link while scrolling
   const navA = $$('.nav-links a');
   const secs = navA.map(a => $(a.getAttribute('href'))).filter(Boolean);
